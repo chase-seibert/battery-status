@@ -2,6 +2,8 @@
 
 Battery Board is a native macOS menu-bar app that answers: **what in my household needs charging?** The repository also contains Battery Reporter, an iOS companion that sends the iPhone's own battery reading directly to a nearby Mac.
 
+![Battery Board showing automatic and manually tracked devices](docs/images/codex-clipboard-a9fdd1fa-dfae-4d73-a8c6-f1334015ebe8.png)
+
 The Mac app discovers the Mac's battery with Apple's public power-source API, probes I/O Registry HID and USB battery properties, and scans Bluetooth Low Energy's standard Battery Service on demand. Every reading includes freshness so an old value is never presented as current.
 
 The iOS companion uses public APIs to report the iPhone battery. Its on-device AirPods probe confirmed that connected AirPods do not expose their percentage through the standard BLE Battery Service, while the public audio-route API exposes identity/route information but no battery field. Battery Reporter therefore reports that limitation instead of showing a guessed value.
